@@ -1,0 +1,57 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-33" "build-tools;33.0.2"
+
+      - name: Restore signing key
+        if: ${{ secrets.POWERGUARD_KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.POWERGUARD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.POWERGUARD_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.POWERGUARD_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.POWERGUARD_KEY_PASS }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "POWERGUARD_KEYSTORE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+          echo "POWERGUARD_KEYSTORE_PASS=$KEYSTORE_PASS" >> "$GITHUB_ENV"
+          echo "POWERGUARD_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "POWERGUARD_KEY_PASS=$KEY_PASS" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          bash build.sh
+          bash build-apk.sh
+          bash package.sh
+
+      - name: Checksums
+        run: |
+          cd build
+          sha256sum powerguard.zip > powerguard.zip.sha256
+          md5sum powerguard.zip > powerguard.zip.md5
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/powerguard.zip
+            build/powerguard.zip.sha256
+            build/powerguard.zip.md5

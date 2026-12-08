@@ -1,0 +1,6 @@
+id=powerguard
+name=PowerGuard 电源键守护
+version=v1.3.2
+versionCode=6
+author=PowerGuard
+description=连按电源键触发录音与紧急报警。支持 Magisk / KernelSU / APatch。

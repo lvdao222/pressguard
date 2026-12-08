@@ -1,0 +1,66 @@
+name: Bug report
+description: 报告可复现的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先阅读 README 的“常见问题”，并确认已使用最新 Release。
+        不要在 Issue 中粘贴设备序列号、IMEI、手机号、账号或未脱敏日志。
+  - type: input
+    id: version
+    attributes:
+      label: PowerGuard 版本
+      placeholder: v1.3.1
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 设备与系统
+      description: 只写机型和 Android / ROM 版本，不要写序列号
+      placeholder: 小米 xxx，Android 13，MIUI 14
+    validations:
+      required: true
+  - type: dropdown
+    id: root
+    attributes:
+      label: root 方案
+      options:
+        - KernelSU
+        - Magisk
+        - APatch
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 刷入模块
+        2. 执行 action.sh ...
+        3. 看到 ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志
+      description: 优先附 action.sh diagnose 的输出，删除个人信息
+      render: text
+    validations:
+      required: false

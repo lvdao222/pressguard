@@ -1,0 +1,13 @@
+build/
+bin/
+dist/
+*.apk
+*.idsig
+*.keystore
+*.jks
+*.log
+local.properties
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
