@@ -30,6 +30,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: powerguard
-          path: build/powerguard.zip
+          name: PressGuard
+          path: build/pressguard.zip
           if-no-files-found: error

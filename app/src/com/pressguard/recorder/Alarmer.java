@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -39,7 +39,7 @@ final class Alarmer {
                 Log.w("countdown failed: " + e);
                 counting = false;
             }
-        }, "powerguard-countdown");
+        }, "PressGuard-countdown");
         t.setDaemon(true);
         t.start();
     }
@@ -326,13 +326,13 @@ final class Alarmer {
      * foreground app is allowed on MIUI, unlike starting one from a root shell.
      */
     private boolean helperDial(String number, boolean placeCall) {
-        String out = amStart("-n com.powerguard.notifier/.EmergencyActivity"
+        String out = amStart("-n com.pressguard.notifier/.EmergencyActivity"
                 + " --es number " + number + " --ez call " + placeCall, 15000);
         Log.i("helper dial (call=" + placeCall + "): " + oneLine(out));
         if (out.contains("Error") || out.contains("does not exist")) {
             Log.w("helper activity unavailable, trying explicit broadcast");
-            String bcast = Shell.sh("am broadcast --user 0 -a com.powerguard.notifier.DIAL"
-                    + " -n com.powerguard.notifier/.CommandReceiver"
+            String bcast = Shell.sh("am broadcast --user 0 -a com.pressguard.notifier.DIAL"
+                    + " -n com.pressguard.notifier/.CommandReceiver"
                     + " --es number " + number + " --ez call " + placeCall, 10000);
             Log.i("helper dial broadcast: " + oneLine(bcast));
         }
@@ -660,8 +660,8 @@ final class Alarmer {
 
     private String dumpUi() {
         for (int i = 0; i < 2; i++) {
-            Shell.sh("uiautomator dump /data/local/tmp/powerguard_ui.xml", 8000);
-            String xml = readFile("/data/local/tmp/powerguard_ui.xml");
+            Shell.sh("uiautomator dump /data/local/tmp/PressGuard_ui.xml", 8000);
+            String xml = readFile("/data/local/tmp/PressGuard_ui.xml");
             if (xml != null && xml.contains("<hierarchy")) return xml;
             Shell.sleep(250);
         }

@@ -1,4 +1,4 @@
-package com.powerguard.notifier;
+package com.pressguard.notifier;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -11,19 +11,19 @@ public class CommandReceiver extends BroadcastReceiver {
         if (action == null) return;
 
         Intent service = new Intent(context, RecorderService.class);
-        if ("com.powerguard.notifier.STOP".equals(action)) {
+        if ("com.pressguard.notifier.STOP".equals(action)) {
             service.setAction("STOP");
             context.startForegroundService(service);
-        } else if ("com.powerguard.notifier.START".equals(action)) {
+        } else if ("com.pressguard.notifier.START".equals(action)) {
             context.startForegroundService(service);
-        } else if ("com.powerguard.notifier.DIAL".equals(action)) {
+        } else if ("com.pressguard.notifier.DIAL".equals(action)) {
             Intent dial = new Intent(context, EmergencyActivity.class);
             dial.putExtras(intent);
             dial.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             try {
                 context.startActivity(dial);
             } catch (Throwable t) {
-                android.util.Log.w("PowerGuardApp", "DIAL broadcast failed: " + t);
+                android.util.Log.w("PressGuardApp", "DIAL broadcast failed: " + t);
             }
         }
     }

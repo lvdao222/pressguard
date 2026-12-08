@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -27,7 +27,7 @@ final class Vibrate {
                 if (on) pulse(ms);
                 else Shell.sleep(ms);
             }
-        }, "powerguard-vibrate");
+        }, "PressGuard-vibrate");
         t.setDaemon(true);
         t.start();
     }

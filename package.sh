@@ -3,7 +3,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 STAGE="$ROOT/build/module"
-ZIP="$ROOT/build/powerguard.zip"
+ZIP="$ROOT/build/pressguard.zip"
 
 rm -rf "$STAGE"
 mkdir -p "$STAGE/bin" "$STAGE/app"
@@ -19,7 +19,7 @@ for f in LICENSE CHANGELOG.md; do
   [ -f "$ROOT/$f" ] && cp "$ROOT/$f" "$STAGE/"
 done
 cp "$ROOT/bin/classes.dex" "$STAGE/bin/classes.dex"
-cp "$ROOT/build/apk/powerguard.apk" "$STAGE/app/PowerGuard.apk"
+cp "$ROOT/build/apk/PressGuard.apk" "$STAGE/app/PressGuard.apk"
 
 chmod 0755 "$STAGE/service.sh" "$STAGE/post-fs-data.sh" \
   "$STAGE/uninstall.sh" "$STAGE/action.sh"

@@ -4,7 +4,7 @@
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/build"
 
-SDK="${POWERGUARD_SDK:-${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}}"
+SDK="${PRESSGUARD_SDK:-${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}}"
 
 if [ -z "$SDK" ]; then
   for candidate in \
@@ -22,7 +22,7 @@ fi
 
 if [ -z "$SDK" ] || [ ! -d "$SDK" ]; then
   echo "Android SDK not found." >&2
-  echo "Set POWERGUARD_SDK, ANDROID_HOME, or ANDROID_SDK_ROOT." >&2
+  echo "Set PRESSGUARD_SDK, ANDROID_HOME, or ANDROID_SDK_ROOT." >&2
   exit 1
 fi
 

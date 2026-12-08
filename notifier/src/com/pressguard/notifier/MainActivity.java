@@ -1,4 +1,4 @@
-package com.powerguard.notifier;
+package com.pressguard.notifier;
 
 import android.Manifest;
 import android.app.Activity;
@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
         root.setBackgroundColor(Color.parseColor("#101418"));
 
         TextView title = new TextView(this);
-        title.setText("PowerGuard");
+        title.setText("PressGuard");
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
         TextView note = new TextView(this);
         note.setText("\n电源键监听由 root 模块负责，本应用只负责录音和通知。\n"
                 + "录音时通知栏会出现“停止录音”按钮，点它即可保存。\n"
-                + "录音保存在 /sdcard/PowerGuard/，不会自动删除。");
+                + "录音保存在 /sdcard/PressGuard/，不会自动删除。");
         note.setTextColor(Color.parseColor("#6E7A85"));
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         root.addView(note);

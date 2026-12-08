@@ -1,4 +1,4 @@
-package com.powerguard.notifier;
+package com.pressguard.notifier;
 
 import android.app.Activity;
 import android.content.ComponentName;
@@ -57,7 +57,7 @@ public class EmergencyActivity extends Activity {
             launched = launch(new Intent(Intent.ACTION_DIAL, uri), "ACTION_DIAL");
         }
 
-        Log.i("PowerGuardApp", "EmergencyActivity number=" + number
+        Log.i("PressGuardApp", "EmergencyActivity number=" + number
                 + " call=" + call + " launched=" + launched);
         finish();
         overridePendingTransition(0, 0);
@@ -69,10 +69,10 @@ public class EmergencyActivity extends Activity {
                 | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         try {
             startActivity(intent);
-            Log.i("PowerGuardApp", "EmergencyActivity started " + name);
+            Log.i("PressGuardApp", "EmergencyActivity started " + name);
             return true;
         } catch (Throwable t) {
-            Log.w("PowerGuardApp", "EmergencyActivity " + name + " failed: " + t);
+            Log.w("PressGuardApp", "EmergencyActivity " + name + " failed: " + t);
             return false;
         }
     }

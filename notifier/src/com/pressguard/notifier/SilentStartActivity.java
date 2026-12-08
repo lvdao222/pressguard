@@ -1,4 +1,4 @@
-package com.powerguard.notifier;
+package com.pressguard.notifier;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -17,7 +17,7 @@ public class SilentStartActivity extends Activity {
         Intent i = new Intent(this, RecorderService.class);
         Intent source = getIntent();
         String action = source == null ? null : source.getAction();
-        if ("com.powerguard.notifier.STOP".equals(action)) {
+        if ("com.pressguard.notifier.STOP".equals(action)) {
             i.setAction("STOP");
         }
         if (source != null && source.hasExtra("sample_rate")) {

@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,10 +13,10 @@ public class Main {
                     || "open-dialer".equals(args[0])
                     || "record-helper".equals(args[0]));
             if (!oneShot && !SingleInstance.acquire()) {
-                Log.w("another PowerGuard instance is already running; exiting");
+                Log.w("another PressGuard instance is already running; exiting");
                 System.exit(0);
             }
-            Log.i("PowerGuard starting (pid=" + android.os.Process.myPid()
+            Log.i("PressGuard starting (pid=" + android.os.Process.myPid()
                     + ", uid=" + android.os.Process.myUid() + ")");
             Config cfg = Config.load();
 

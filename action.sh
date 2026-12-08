@@ -1,17 +1,17 @@
 #!/system/bin/sh
-# PowerGuard control script.
+# PressGuard control script.
 # Usage: action.sh [status|start|stop|restart|test-record|test-record-now|
 #                   test-notify|test-cancel|test-alarm-safe|open-dialer|
 #                   probe-dialer|diagnose|selftest|fix-perms]
 
 case "$0" in
   */*) MODDIR=${0%/*} ;;
-  *)   MODDIR=/data/adb/modules/powerguard ;;
+  *)   MODDIR=/data/adb/modules/pressguard ;;
 esac
-PGDIR=/data/adb/powerguard
-PIDFILE=$PGDIR/run/powerguard.pid
-LOG=$PGDIR/powerguard.log
-HELPER=com.powerguard.notifier
+PGDIR=/data/adb/pressguard
+PIDFILE=$PGDIR/run/pressguard.pid
+LOG=$PGDIR/pressguard.log
+HELPER=com.pressguard.notifier
 HELPER_FILES=/data/data/$HELPER/files
 mkdir -p "$PGDIR" "$PGDIR/run" "$PGDIR/records" 2>/dev/null
 
@@ -36,7 +36,7 @@ guard_pids() {
     [ -r "$d/cmdline" ] || continue
     cmd=$(tr '\0' ' ' < "$d/cmdline" 2>/dev/null)
     case "$cmd" in
-      *app_process*com.powerguard.recorder.Main*)
+      *app_process*com.pressguard.recorder.Main*)
         case "$cmd" in
           *record-helper*) continue ;;
         esac
@@ -83,14 +83,14 @@ start_guard() {
   export CLASSPATH="$MODDIR/bin/classes.dex"
   export ANDROID_DATA=/data
   export ANDROID_ROOT=/system
-  nohup app_process /system/bin com.powerguard.recorder.Main \
+  nohup app_process /system/bin com.pressguard.recorder.Main \
     >> "$PGDIR/stdout.log" 2>&1 &
   echo $! > "$PIDFILE"
   sleep 2
   if running; then
-    log "PowerGuard started (pid $(cat "$PIDFILE"))"
+    log "PressGuard started (pid $(cat "$PIDFILE"))"
   else
-    log "PowerGuard failed to start; see $PGDIR/stdout.log"
+    log "PressGuard failed to start; see $PGDIR/stdout.log"
     return 1
   fi
 }
@@ -108,14 +108,14 @@ ensure_helper() {
   else
     installed=$(helper_version)
     case "$installed" in
-      *1.3.2*) ;;
+      *1.3.3*) ;;
       *) need=1 ;;
     esac
   fi
   [ "$need" = "1" ] || return 0
 
   echo "正在安装/更新辅助 APK（当前版本：${installed:-未安装}）..."
-  cp -f "$MODDIR/app/PowerGuard.apk" /data/local/tmp/pg.apk || return 1
+  cp -f "$MODDIR/app/PressGuard.apk" /data/local/tmp/pg.apk || return 1
   chmod 644 /data/local/tmp/pg.apk
   restorecon /data/local/tmp/pg.apk 2>/dev/null
   INSTALL_LOG=/data/local/tmp/pg-install.log
@@ -153,7 +153,7 @@ grant_helper() {
 
 stop_helper_recording() {
   pm path "$HELPER" >/dev/null 2>&1 || return 0
-  am start-foreground-service --user 0 -a com.powerguard.notifier.STOP \
+  am start-foreground-service --user 0 -a com.pressguard.notifier.STOP \
     -n "$HELPER/.RecorderService" >/dev/null 2>&1
   sleep 1
 }
@@ -174,7 +174,7 @@ case "$1" in
       echo "recording: no"
     fi
     echo "config: $PGDIR/config.conf"
-    echo "records: /sdcard/PowerGuard"
+    echo "records: /sdcard/PressGuard"
     echo "--- recent log ---"
     tail -15 "$LOG" 2>/dev/null
     ;;
@@ -186,7 +186,7 @@ case "$1" in
     export CLASSPATH="$MODDIR/bin/classes.dex"
     export ANDROID_DATA=/data
     export ANDROID_ROOT=/system
-    app_process /system/bin com.powerguard.recorder.Main open-dialer "${2:-110}" 2>&1
+    app_process /system/bin com.pressguard.recorder.Main open-dialer "${2:-110}" 2>&1
     ;;
   probe-dialer)
     echo "诊断紧急拨号链路（不会点击拨号）"
@@ -196,7 +196,7 @@ case "$1" in
     export CLASSPATH="$MODDIR/bin/classes.dex"
     export ANDROID_DATA=/data
     export ANDROID_ROOT=/system
-    app_process /system/bin com.powerguard.recorder.Main probe-dialer "${2:-110}" 2>&1
+    app_process /system/bin com.pressguard.recorder.Main probe-dialer "${2:-110}" 2>&1
     ;;
   start)
     start_guard
@@ -204,7 +204,7 @@ case "$1" in
   stop)
     stop_guard
     stop_helper_recording
-    log "PowerGuard stopped"
+    log "PressGuard stopped"
     ;;
   restart)
     start_guard
@@ -220,10 +220,10 @@ case "$1" in
     sleep 25
     tail -12 "$LOG"
     echo "---"
-    echo "录音目录: /sdcard/PowerGuard"
-    ls -l /sdcard/PowerGuard 2>/dev/null | tail -3
+    echo "录音目录: /sdcard/PressGuard"
+    ls -l /sdcard/PressGuard 2>/dev/null | tail -3
     echo "--- app log ---"
-    tail -8 "$HELPER_FILES/powerguard-app.log" 2>/dev/null
+    tail -8 "$HELPER_FILES/pressguard-app.log" 2>/dev/null
     echo "--- root recorder log ---"
     tail -8 "$PGDIR/root-recorder.log" 2>/dev/null
     echo "--- status ---"
@@ -278,7 +278,7 @@ case "$1" in
       rm -f "$PGDIR/run/force_safe"
     else
       echo "安全测试未完成，安全标记保留 10 分钟；诊断后可执行："
-      echo "rm -f /data/adb/powerguard/run/force_safe"
+      echo "rm -f /data/adb/pressguard/run/force_safe"
     fi
     ;;
   diagnose)
@@ -305,7 +305,7 @@ case "$1" in
     cmd package resolve-activity --brief -n $HELPER/.EmergencyActivity 2>&1 | tail -2
     echo "helper version: $(helper_version)"
     echo "== helper app log =="
-    tail -20 "$HELPER_FILES/powerguard-app.log" 2>/dev/null
+    tail -20 "$HELPER_FILES/pressguard-app.log" 2>/dev/null
     echo "== helper files =="
     ls -l "$HELPER_FILES" 2>/dev/null | tail -10
     [ -f "$HELPER_FILES/error.txt" ] && {
@@ -326,19 +326,19 @@ case "$1" in
     ;;
   selftest)
     echo "运行自检（不需要守护进程运行）"
-    cd /data/adb/modules/powerguard || exit 1
-    export CLASSPATH=/data/adb/modules/powerguard/bin/classes.dex
+    cd /data/adb/modules/pressguard || exit 1
+    export CLASSPATH=/data/adb/modules/pressguard/bin/classes.dex
     export ANDROID_DATA=/data
     export ANDROID_ROOT=/system
-    app_process /system/bin com.powerguard.recorder.Main selftest
+    app_process /system/bin com.pressguard.recorder.Main selftest
     ;;
   test-record-now)
     echo "直接录音 5 秒（不依赖按键，也不需要守护进程）"
-    cd /data/adb/modules/powerguard || exit 1
-    export CLASSPATH=/data/adb/modules/powerguard/bin/classes.dex
+    cd /data/adb/modules/pressguard || exit 1
+    export CLASSPATH=/data/adb/modules/pressguard/bin/classes.dex
     export ANDROID_DATA=/data
     export ANDROID_ROOT=/system
-    app_process /system/bin com.powerguard.recorder.Main record 5
+    app_process /system/bin com.pressguard.recorder.Main record 5
     ;;
   test-notify)
     echo "只测试通知 APK：启动录音 5 秒后停止"
@@ -346,18 +346,18 @@ case "$1" in
     grant_helper
     am start -W --user 0 -n $HELPER/.SilentStartActivity
     sleep 5
-    am start-foreground-service --user 0 -a com.powerguard.notifier.STOP \
+    am start-foreground-service --user 0 -a com.pressguard.notifier.STOP \
       -n $HELPER/.RecorderService
     sleep 2
     echo "--- app log ---"
-    tail -6 "$HELPER_FILES/powerguard-app.log" 2>/dev/null
+    tail -6 "$HELPER_FILES/pressguard-app.log" 2>/dev/null
     [ -f "$HELPER_FILES/error.txt" ] && {
       echo "--- error ---"
       cat "$HELPER_FILES/error.txt"
       echo
     }
     echo "--- files ---"
-    ls -l /sdcard/PowerGuard 2>/dev/null | tail -3
+    ls -l /sdcard/PressGuard 2>/dev/null | tail -3
     ;;
   fix-perms)
     pm grant $HELPER android.permission.RECORD_AUDIO 2>/dev/null

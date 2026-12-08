@@ -1,6 +1,6 @@
 # Contributing
 
-感谢参与 PowerGuard。
+感谢参与 PressGuard。
 
 ## 开发
 

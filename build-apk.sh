@@ -8,10 +8,10 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 OUT="$ROOT/build/apk"
 RES="$ROOT/notifier/res"
 
-KS="${POWERGUARD_KEYSTORE:-$ROOT/build/powerguard.keystore}"
-KS_PASS="${POWERGUARD_KEYSTORE_PASS:-powerguard}"
-KEY_ALIAS="${POWERGUARD_KEY_ALIAS:-powerguard}"
-KEY_PASS="${POWERGUARD_KEY_PASS:-$KS_PASS}"
+KS="${PRESSGUARD_KEYSTORE:-$ROOT/build/pressguard.keystore}"
+KS_PASS="${PRESSGUARD_KEYSTORE_PASS:-pressguard}"
+KEY_ALIAS="${PRESSGUARD_KEY_ALIAS:-pressguard}"
+KEY_PASS="${PRESSGUARD_KEY_PASS:-$KS_PASS}"
 
 rm -rf "$OUT"
 mkdir -p "$OUT/res" "$OUT/classes" "$OUT/gen"
@@ -50,13 +50,13 @@ if [ ! -f "$KS" ]; then
   echo "== generating local debug keystore (do not use for public releases) =="
   keytool -genkeypair -keystore "$KS" -alias "$KEY_ALIAS" \
     -storepass "$KS_PASS" -keypass "$KEY_PASS" -keyalg RSA -keysize 2048 \
-    -validity 10000 -dname "CN=PowerGuard Local Build" >/dev/null 2>&1
+    -validity 10000 -dname "CN=PressGuard Local Build" >/dev/null 2>&1
 fi
 
 "$APKSIGNER" sign --ks "$KS" --ks-pass "pass:$KS_PASS" \
   --ks-key-alias "$KEY_ALIAS" --key-pass "pass:$KEY_PASS" \
-  --out "$OUT/powerguard.apk" "$OUT/aligned.apk"
+  --out "$OUT/PressGuard.apk" "$OUT/aligned.apk"
 
-"$APKSIGNER" verify "$OUT/powerguard.apk"
-ls -l "$OUT/powerguard.apk"
+"$APKSIGNER" verify "$OUT/PressGuard.apk"
+ls -l "$OUT/PressGuard.apk"
 echo "APK_OK"

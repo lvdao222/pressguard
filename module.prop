@@ -1,6 +1,6 @@
-id=powerguard
-name=PowerGuard 电源键守护
-version=v1.3.2
-versionCode=6
-author=PowerGuard
+id=pressguard
+name=PressGuard 急按守护
+version=v1.3.3
+versionCode=7
+author=PressGuard
 description=连按电源键触发录音与紧急报警。支持 Magisk / KernelSU / APatch。

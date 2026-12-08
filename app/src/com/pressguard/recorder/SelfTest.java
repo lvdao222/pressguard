@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 import java.io.File;
 import java.util.List;
@@ -8,7 +8,7 @@ final class SelfTest {
     }
 
     static void run(Config cfg) {
-        p("PowerGuard selftest");
+        p("PressGuard selftest");
         p("uid=" + android.os.Process.myUid() + " pid=" + android.os.Process.myPid());
         p("model=" + one(Shell.sh("getprop ro.product.model"))
                 + " android=" + one(Shell.sh("getprop ro.build.version.release"))
@@ -68,9 +68,9 @@ final class SelfTest {
     }
 
     static void record(Config cfg, int seconds) {
-        p("PowerGuard record test, " + seconds + "s");
+        p("PressGuard record test, " + seconds + "s");
         p("uid=" + android.os.Process.myUid());
-        p("helper app: " + one(Shell.sh("pm path com.powerguard.notifier 2>&1")));
+        p("helper app: " + one(Shell.sh("pm path com.pressguard.notifier 2>&1")));
         p("target dir: " + one(Shell.sh("ls -ld " + Config.RECORD_DIR + " 2>&1")));
 
         Recorder recorder = new Recorder();
@@ -80,7 +80,7 @@ final class SelfTest {
         if (!started) {
             p("FAILED: helper app and root fallback both refused to record");
             p("service: " + one(Shell.sh(
-                    "am start-foreground-service -n com.powerguard.notifier/.RecorderService 2>&1")));
+                    "am start-foreground-service -n com.pressguard.notifier/.RecorderService 2>&1")));
             return;
         }
 
@@ -94,12 +94,12 @@ final class SelfTest {
                 + " exists=" + f.exists() + " size=" + f.length()));
         p("target dir: " + one(Shell.sh("ls -l " + Config.RECORD_DIR + " 2>&1 | tail -3")));
         p("app log: " + one(Shell.sh(
-                "tail -6 /data/data/com.powerguard.notifier/files/powerguard-app.log 2>&1")));
+                "tail -6 /data/data/com.pressguard.notifier/files/pressguard-app.log 2>&1")));
         p("DONE");
     }
 
     static void probeDialer(Config cfg, String number) {
-        p("PowerGuard dialer probe, number=" + number);
+        p("PressGuard dialer probe, number=" + number);
         p("model=" + one(Shell.sh("getprop ro.product.model"))
                 + " rom=" + one(Shell.sh("getprop ro.miui.ui.version.name")));
         p("safeTest=" + cfg.safeTest);
@@ -120,7 +120,7 @@ final class SelfTest {
     }
 
     static void openDialer(Config cfg, String number) {
-        p("PowerGuard open dialer, number=" + number + " (call button is not tapped)");
+        p("PressGuard open dialer, number=" + number + " (call button is not tapped)");
         p("model=" + one(Shell.sh("getprop ro.product.model"))
                 + " rom=" + one(Shell.sh("getprop ro.miui.ui.version.name")));
         Alarmer alarmer = new Alarmer(cfg);

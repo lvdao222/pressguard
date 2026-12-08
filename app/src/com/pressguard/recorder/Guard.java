@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -94,12 +94,12 @@ final class Guard {
         // instead of only showing up as "nothing happened" on the device.
         Thread check = new Thread(() -> {
             Shell.sleep(3000);
-            String pkg = Shell.sh("pm path com.powerguard.notifier 2>&1");
+            String pkg = Shell.sh("pm path com.pressguard.notifier 2>&1");
             if (!pkg.contains("package:")) {
                 Log.w("helper app is NOT installed; recording has no notification");
                 return;
             }
-            String rec = Shell.sh("appops get com.powerguard.notifier RECORD_AUDIO 2>&1");
+            String rec = Shell.sh("appops get com.pressguard.notifier RECORD_AUDIO 2>&1");
             Log.i("helper record permission: " + rec.trim());
             Recorder.migrateStale();
         }, "pg-helper-check");

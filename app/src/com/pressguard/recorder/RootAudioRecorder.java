@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 import android.media.AudioFormat;
 import android.media.AudioRecord;

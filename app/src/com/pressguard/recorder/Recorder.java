@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -7,9 +7,9 @@ import java.io.FileReader;
 /**
  * Recording front-end.
  *
- * Primary path: the PowerGuard helper APK owns a foreground service with the
+ * Primary path: the PressGuard helper APK owns a foreground service with the
  * microphone permission, the wake lock and the "stop" notification. Root only
- * starts/stops it and relocates the finished WAV into /sdcard/PowerGuard.
+ * starts/stops it and relocates the finished WAV into /sdcard/PressGuard.
  *
  * Fallback path: if the helper cannot start (not installed, ROM blocks
  * background FGS, notification permission denied), record directly from the
@@ -17,10 +17,10 @@ import java.io.FileReader;
  * notification, which is why the helper exists in the first place.
  */
 final class Recorder {
-    private static final String PKG = "com.powerguard.notifier";
+    private static final String PKG = "com.pressguard.notifier";
     private static final String SVC = PKG + "/.RecorderService";
-    private static final String STOP = "com.powerguard.notifier.STOP";
-    private static final String APP_LOG = "/data/data/" + PKG + "/files/powerguard-app.log";
+    private static final String STOP = "com.pressguard.notifier.STOP";
+    private static final String APP_LOG = "/data/data/" + PKG + "/files/pressguard-app.log";
     private static final String CURRENT = "/data/data/" + PKG + "/files/current.txt";
     private static final String HEARTBEAT = "/data/data/" + PKG + "/files/heartbeat.txt";
     private static final String DONE = "/data/data/" + PKG + "/files/done.txt";
@@ -63,7 +63,7 @@ final class Recorder {
 
     /**
      * Moves recordings left in the staging folder by an older version or by a
-     * crash, so nothing is stranded outside /sdcard/PowerGuard.
+     * crash, so nothing is stranded outside /sdcard/PressGuard.
      */
     static void migrateStale() {
         String livePath = null;
@@ -183,7 +183,7 @@ final class Recorder {
                 .format(new java.util.Date());
         // Always write into the module's own storage first. It is guaranteed
         // writable even when MIUI's FUSE layer rejects root, and stop() moves
-        // the finished file to /sdcard/PowerGuard.
+        // the finished file to /sdcard/PressGuard.
         ensureRecordDir();
         File out = new File(dir, "REC-" + stamp + ".wav");
         File stop = new File(ROOT_STOP);
@@ -191,7 +191,7 @@ final class Recorder {
 
         ProcessBuilder pb = new ProcessBuilder(
                 "/system/bin/app_process", "/system/bin",
-                "com.powerguard.recorder.Main", "record-helper",
+                "com.pressguard.recorder.Main", "record-helper",
                 String.valueOf(cfg.sampleRate), out.getAbsolutePath(),
                 stop.getAbsolutePath());
         File childLog = new File(Config.DIR, "root-recorder.log");
@@ -199,7 +199,7 @@ final class Recorder {
         pb.redirectOutput(ProcessBuilder.Redirect.appendTo(childLog));
         String cp = System.getenv("CLASSPATH");
         if (cp == null || cp.isEmpty()) {
-            cp = "/data/adb/modules/powerguard/bin/classes.dex";
+            cp = "/data/adb/modules/pressguard/bin/classes.dex";
         }
         pb.environment().put("CLASSPATH", cp);
         pb.environment().put("ANDROID_DATA", "/data");

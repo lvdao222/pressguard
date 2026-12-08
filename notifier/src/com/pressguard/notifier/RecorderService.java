@@ -1,4 +1,4 @@
-package com.powerguard.notifier;
+package com.pressguard.notifier;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -25,8 +25,8 @@ public class RecorderService extends Service {
     // v2: the first release used IMPORTANCE_LOW, which Android files under
     // "silent notifications" where users never see it. Channel settings are
     // immutable once created, so the id has to change.
-    static final String CHANNEL = "powerguard_recording_v2";
-    static final String CHANNEL_DONE = "powerguard_done_v2";
+    static final String CHANNEL = "PressGuard_recording_v2";
+    static final String CHANNEL_DONE = "PressGuard_done_v2";
     static final int NOTIFY_ID = 0x5047;
     static final int NOTIFY_DONE_ID = 0x5048;
 
@@ -53,7 +53,7 @@ public class RecorderService extends Service {
         int requestedRate = intent == null ? 0
                 : intent.getIntExtra("sample_rate", 0);
         boolean stop = "STOP".equals(action)
-                || "com.powerguard.notifier.STOP".equals(action);
+                || "com.pressguard.notifier.STOP".equals(action);
         // Always promote to foreground first: a service started with
         // startForegroundService must call startForeground within 5s even when
         // the command is an immediate stop.
@@ -143,7 +143,7 @@ public class RecorderService extends Service {
 
         PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
         if (pm != null) {
-            lock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PowerGuard:rec");
+            lock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "PressGuard:rec");
             lock.setReferenceCounted(false);
             lock.acquire();
         }
@@ -217,7 +217,7 @@ public class RecorderService extends Service {
         // Always record into app-private storage. Shared storage is subject to
         // scoped storage and MIUI's own restrictions, which fail at random and
         // would silently lose the recording. Root moves the file to
-        // /sdcard/PowerGuard once recording stops.
+        // /sdcard/PressGuard once recording stops.
         File fallback = new File(getFilesDir(), "records");
         if (fallback.isDirectory() || fallback.mkdirs()) {
             return fallback;
@@ -392,7 +392,7 @@ public class RecorderService extends Service {
 
     private Notification buildNotification(String title, String text) {
         Intent stop = new Intent(this, RecorderService.class);
-        stop.setAction("com.powerguard.notifier.STOP");
+        stop.setAction("com.pressguard.notifier.STOP");
         PendingIntent pi = PendingIntent.getForegroundService(this, 1, stop,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
@@ -447,10 +447,10 @@ public class RecorderService extends Service {
 
     /** App-private log that root can read back through adb / action.sh. */
     private void log(String msg) {
-        android.util.Log.i("PowerGuardApp", msg);
+        android.util.Log.i("PressGuardApp", msg);
         String line = new SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US)
                 .format(new Date()) + " " + msg + "\n";
-        try (FileWriter fw = new FileWriter(new File(getFilesDir(), "powerguard-app.log"), true)) {
+        try (FileWriter fw = new FileWriter(new File(getFilesDir(), "pressguard-app.log"), true)) {
             fw.write(line);
         } catch (Throwable ignored) {
         }

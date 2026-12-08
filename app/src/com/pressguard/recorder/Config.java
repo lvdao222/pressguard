@@ -1,4 +1,4 @@
-package com.powerguard.recorder;
+package com.pressguard.recorder;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -6,9 +6,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 final class Config {
-    static final String DIR = "/data/adb/powerguard";
+    static final String DIR = "/data/adb/pressguard";
     static final String FILE = DIR + "/config.conf";
-    static final String RECORD_DIR = "/sdcard/PowerGuard";
+    static final String RECORD_DIR = "/sdcard/PressGuard";
     static final String RECORD_STAGING = DIR + "/records";
 
     int recordAfter = 5;
